@@ -26,6 +26,15 @@ verse = \lyricmode {
   light our hearts till we re -- turn.
 }
 
+
+
+verse_two = \lyricmode {
+  Part -- ing with this sac -- red space,
+  less -- er bur -- dened –call it grace–
+  may the con -- cepts we have heard
+  yet in -- form our thought and word.
+}
+
 harmonies = \chordmode {
   % Intro
   d1:sus | fis2 g | b:m7 b:m6 | fis1:m7 |
@@ -41,6 +50,7 @@ harmonies = \chordmode {
     }
     \new Voice = "one" { \melody }
     \new Lyrics \lyricsto "verse" \verse
+    \new Lyrics \lyricsto "verse" \verse_two
   >>
   \layout {
         #(layout-set-staff-size 25)
