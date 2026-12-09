@@ -1,0 +1,89 @@
+\documentclass[letterpaper]{article}
+
+\newcommand\tab[1][1cm]{\hspace*{#1}}
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+
+% render: lilypond-book --output=out --pdf oichanukka.lytex
+
+\begin{large}
+
+\section{Oy Chanukka, Oy Chanukka - Intro}
+
+\begin{lilypond}
+
+<<
+
+\new ChordNames {
+  \chordmode {
+  \set noChordSymbol = ""
+    d1:m | d:m | g:m | g:m |
+    d:m | a2:m d:m | d:m | a2:m d:m |
+    d:m | a2:m d:m | d:m | a2:m d:m |
+    d:m | a2:m d:m | d:m | a2:m d:m |
+    d:m | a2:m d:m | d:m | a2:m d:m |
+  }
+}
+
+\new Staff  {
+    \relative c'' {
+    \clef treble
+    \key d \minor
+    \time 4/4
+    a8 a a a d d a4~ | a2\fermata a8 a g f | g1\fermata |
+    a8 a a d a a a d | a( bes a g) a4 g\staccato |
+    a8 a a d a a a d | a( bes a g) a4 g\staccato |
+    f8 g a g f4\staccato f4\staccato | bes4\trill a8 g a4 r |
+    f8 g a g f4\staccato f4\staccato | bes4\trill a8 g d2 |
+  }
+}
+>>
+
+\end{lilypond}
+
+% spacing https://tex.stackexchange.com/questions/198432/using-the-tab-command#208710
+
+\hspace{10pt}
+
+Oh Chanukah, Oh Chanukah \\
+Come light the Menorah  \\
+Let's have a party  \\
+We'll all dance the Horah  \\
+
+Gather around the table  \\
+I’ll give you a treat  \\
+Sevivon to play with  \\
+And latkes to eat  (repeat) \\
+
+And while we are playing  \\
+The candles are burning low  \\
+One for each night  \\
+They shed a sweet light  \\
+To remind us of days long ago  \\
+
+\section{Navy}
+
+\begin{lilypond}
+
+<<
+
+\new ChordNames {
+  \chordmode {
+  \set noChordSymbol = ""
+  d:m |
+  }
+}
+
+\new Staff  {
+    \relative c'' {
+    \clef treble
+    \key d \minor
+    \time 4/4
+    a4. bes8 a4 d,8 f | a4 a8 a bes4 a8 g | a2. r4 |
+  }
+}
+>>
+
+\end{lilypond}
+\end{large}
+\end{document}
