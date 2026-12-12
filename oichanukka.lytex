@@ -2,6 +2,7 @@
 
 \newcommand\tab[1][1cm]{\hspace*{#1}}
 \usepackage[margin=0.5in]{geometry}
+\usepackage{multicol}
 \begin{document}
 
 % render: lilypond-book --output=out --pdf oichanukka.lytex
@@ -17,11 +18,11 @@
 \new ChordNames {
   \chordmode {
   \set noChordSymbol = ""
-    d1:m | d:m | g:m | g:m |
-    d:m | a2:m d:m | d:m | a2:m d:m |
-    d:m | a2:m d:m | d:m | a2:m d:m |
-    d:m | a2:m d:m | d:m | a2:m d:m |
-    d:m | a2:m d:m | d:m | a2:m d:m |
+    d1:m | d:m | g:m |
+    d1:m | a2:7 d:m | d1:m | a2:7 d:m |
+    d1:m | a2:7 d:m | d1:m | a2:7 d:m |
+    d1:m | a2:7 d:m | d1:m | a2:7 d:m |
+    d1:m | a2:7 d:m | d1:m | a2:7 d:m |
   }
 }
 
@@ -33,8 +34,10 @@
     a8 a a a d d a4~ | a2\fermata a8 a g f | g1\fermata |
     a8 a a d a a a d | a( bes a g) a4 g\staccato |
     a8 a a d a a a d | a( bes a g) a4 g\staccato |
-    f8 g a g f4\staccato f4\staccato | bes4\trill a8 g a4 r |
-    f8 g a g f4\staccato f4\staccato | bes4\trill a8 g d2 |
+    f8 g a g f4\staccato f4\staccato | g4\trill f8 ees f4 r |
+    f8 g a g f4\staccato f4\staccato | g4\trill f8 ees d2 |
+    f8 g a g f4\staccato f4\staccato | g4\trill f8 ees f4 r |
+    f8 g a g f4\staccato f4\staccato | g4\trill f8 ees d4 r |
   }
 }
 >>
@@ -44,16 +47,20 @@
 % spacing https://tex.stackexchange.com/questions/198432/using-the-tab-command#208710
 
 \hspace{10pt}
+\begin{multicols}{2}
+
+
+\subsection{English version (slow down a bit)}
 
 Oh Chanukah, Oh Chanukah \\
 Come light the Menorah  \\
 Let's have a party  \\
 We'll all dance the Horah  \\
 
-Gather around the table  \\
-I’ll give you a treat  \\
-Sevivon to play with  \\
-And latkes to eat  (repeat) \\
+Gather around the table I’ll give you a treat  \\
+Sevivon to play with And latkes to eat \\
+Gather around the table I’ll give you a treat  \\
+Sevivon to play with And latkes to eat \\
 
 And while we are playing  \\
 The candles are burning low  \\
@@ -61,7 +68,27 @@ One for each night  \\
 They shed a sweet light  \\
 To remind us of days long ago  \\
 
-\section{Navy}
+\subsection{Yiddish version (after instrumental)}
+
+Oy Chanukah oy Chanukah,  \\
+A yontif a sheiner, \\
+A lustiker a freylicher \\
+Nito noch a zeyner. \\
+
+Alle nacht in dreydlech shpiln mir \\
+Zudik hesse latkes essen mir \\
+Alle nacht in dreydlech shpiln mir \\
+Zudik hesse latkes essen mir \\
+
+Geshvinder tsindt kinder  \\
+Di Chanukah lichtelech on. \\
+Zogt "Al Hanisim" loybt Got far di nisim  \\
+Un lomir ale tantzen in kohn  \\
+
+\end{multicols}
+
+
+\section{Instrumental}
 
 \begin{lilypond}
 
@@ -79,11 +106,17 @@ To remind us of days long ago  \\
     \clef treble
     \key d \minor
     \time 4/4
-    a4. bes8 a4 d,8 f | a4 a8 a bes4 a8 g | a2. r4 |
+    \repeat volta 2 {
+    a4. bes8 a4 d,8 f | a8 a16 a bes8\trill a16 g a4. r8 |
+    a8 a16 a bes8\trill a16 g a8 a16 a bes8\trill a16 g | f8 f16 f g8\trill f16 g a4. r8 |
+    }
   }
 }
 >>
 
 \end{lilypond}
+
+
+
 \end{large}
 \end{document}
