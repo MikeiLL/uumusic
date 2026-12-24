@@ -1,7 +1,7 @@
 \version "2.18.2"
 
 \header {
-  title = "The Blessings of the Earth and Sky"
+  title = "#308 The Blessings of the Earth and Sky"
   composer = "Words by Kennith Patton. Arranged by Mike iLL Kilmer for UU Pensacola"
 }
 
